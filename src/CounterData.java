@@ -1,3 +1,13 @@
+/*Group 5:
+Section AAR
+Lara Alfaiz 2406074
+Bateel Bandar 2405950
+Haneen Almalki 2406175
+Amirah Alasmri 2405903
+*/
+
+
+
 /*
 * This class define Counters informations such as CounterID, QueueLength, and AlertActive.
 * server use this class to store the information of each Counter.
