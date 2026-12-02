@@ -1,3 +1,13 @@
+/*Group 5:
+Section AAR
+Lara Alfaiz 2406074
+Bateel Bandar 2405950
+Haneen Almalki 2406175
+Amirah Alasmri 2405903
+*/
+/*THis source was used to understand the idea of the one server, multi client codes.
+https://github.com/jayskhatri/multi-client-chat-ce344-computer-networks*/
+
 import java.io.*;
 import java.net.Socket;
 
