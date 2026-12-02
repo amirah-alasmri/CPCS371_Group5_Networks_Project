@@ -10,8 +10,6 @@ https://github.com/jayskhatri/multi-client-chat-ce344-computer-networks*/
 
 import java.io.*;
 import java.net.Socket;
-
-
 public class HandleClient implements Runnable {
 
     private  Socket clientSocket;
@@ -25,14 +23,12 @@ public class HandleClient implements Runnable {
     public HandleClient(Socket clientSocket, CounterData counterData, QueueServer server) {
         this.clientSocket = clientSocket;
         this.counterData = counterData;
-        this.server = server;
-    }
+        this.server = server;}
 
 
     public synchronized void sendMessage(String message) {
         if (writer == null || clientSocket.isClosed()) {
-            return;
-        }
+            return;}
         try {
             writer.write(message);
             writer.newLine(); // Terminate every message with a newline
@@ -59,9 +55,7 @@ public class HandleClient implements Runnable {
             // It will read the clients lines 
             String line;
             while ((line = reader.readLine()) != null) {
-                validateCommand(line);
-            }
-
+                validateCommand(line);}
         } catch (IOException e) {
             // Normal when client closes terminal or loses connection
         } finally {
@@ -69,18 +63,15 @@ public class HandleClient implements Runnable {
             cleanup();
         }
     }
-
-    /**
-     * Parses and validates one incoming command line.
-     */
+   //Parses and validates one incoming command line.
+ 
     private void validateCommand(String rawLine) {
         String counterId = counterData.getCounterId();
         ServerLogger.log(counterId + " received " + rawLine);
 // the command sent was empty, send an error message.
         if (rawLine == null || rawLine.trim().isEmpty()) {
             sendError(rawLine, "Empty command");
-            return;
-        }
+            return; }
 
         // Split by spaces (case-sensitive: lowercase commands must be rejected)
         String[] parts = rawLine.trim().split("\\s+");
@@ -121,34 +112,26 @@ public class HandleClient implements Runnable {
 
             default:
                 sendError(rawLine, "Unknown command");//this defualt will handle any command that is not in the list of valid commands, and send an error message to the client.
-                break;
-        }
-    }
+                break;}}
 
-  
     private void handleUpdate(String rawLine, String[] parts) {
         String counterId = counterData.getCounterId();
 
         // if the command has more or less than 1 argument, send an error message
         if (parts.length != 2) {
             sendError(rawLine, "UPDATE requires exactly one integer argument");
-            return;
-        }
-
+            return; }
         // must be a valid integer
         int newQueue;
         try {
             newQueue = Integer.parseInt(parts[1]);
         } catch (NumberFormatException e) {
             sendError(rawLine, "Queue length must be an integer");
-            return;
-        }
-
+            return;}
         // Must be in range 0..30
         if (newQueue < 0 || newQueue > 30) {
             sendError(rawLine, "Queue length must be between 0 and 30");
-            return;
-        }
+            return;}
 
         // Synchronize on counterData so concurrent reads (STATUS/TOTAL/SHORTEST) see consistent state
         boolean shouldAlert = false;
@@ -161,9 +144,7 @@ public class HandleClient implements Runnable {
                 shouldAlert = true;
             } else if (newQueue <= 20) {
                 // Reset alert state when queue drops back to 20 or below
-                counterData.setAlertActive(false);
-            }
-        }
+                counterData.setAlertActive(false); }}
 
         // Append to ordered session history and log acceptance
         server.addHistoryRecord(new QueueUpdate(counterId, newQueue));
@@ -175,9 +156,7 @@ public class HandleClient implements Runnable {
         // Broadcast congestion alert to ALL connected clients if triggered
         if (shouldAlert) {
             String alertMsg = "ALERT " + counterId + " QUEUE " + newQueue + " EXCEEDS 20";
-            server.broadcastAlert(alertMsg);
-        }
-    }
+            server.broadcastAlert(alertMsg);  } }
 
     /**
      * Validates and executes RECENT <n> where n >= 1.
@@ -185,8 +164,7 @@ public class HandleClient implements Runnable {
     private void handleRecent(String rawLine, String[] parts) {
         if (parts.length != 2) {
             sendError(rawLine, "RECENT requires exactly one integer argument");
-            return;
-        }
+            return; }
 
         int n;
         try {
