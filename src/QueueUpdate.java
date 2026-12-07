@@ -40,11 +40,6 @@ public class QueueUpdate {
     // return a formatted String containing the Counter ID, Queue Length, and Server time.
     public String toRecentFormat() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-<<<<<<< HEAD
         return counterID + "," + queueLength + "," + timestamp.format(formatter);
     }   
 }
-=======
-
-        return counterID + "," + queueLength + "," + timestamp.format(formatter);} }
->>>>>>> 8a0521c280f794765e7a1d3c60d825bda7461bc6
