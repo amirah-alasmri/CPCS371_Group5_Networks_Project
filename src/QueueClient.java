@@ -191,15 +191,8 @@ public class QueueClient {
                         }
                         break;
                     default:
-                        // Also permit direct query input to demonstrate server validation.
-                        // UPDATE is reserved for the automatic updater.
-                        if (choice.equalsIgnoreCase("UPDATE")
-                                || choice.matches("(?i)UPDATE\\s+.*")) {
-                            System.out.println("UPDATE is sent automatically.");
-                        } else {
-                            sendMessage(choice);
-                        }
-                        break;
+                         sendMessage(choice);
+                          break;
                 }
             }
         } catch (IOException e) {
